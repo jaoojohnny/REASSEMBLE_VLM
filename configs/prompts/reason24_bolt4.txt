@@ -1,0 +1,15 @@
+You are analysing why a robot failed an assembly step, using only the camera images below.
+
+Task: the robot arm holds a metal hex nut in its gripper and must screw it onto a black threaded post on the task board (part: {part}).
+This attempt FAILED: at the end, the nut is not screwed onto the post. Your job is to say WHY it failed.
+
+Cameras:
+{camera_lines}
+
+There are {n_images} images. Each image is labeled with its camera and its time in seconds relative to the start of the action (negative = just before it). The images cover t = {t_min:+.2f} s to t = {t_max:+.2f} s.
+
+Failure reasons (choose exactly ONE; if several problems happen, choose the earliest one that caused the failure, i.e. the root cause):
+{reason_lines}
+
+Reply with ONE JSON object and nothing else, in this form:
+{{"result": "failure", "failure_reason": one of [{reason_keys}], "evidence_start_sec": number, "evidence_end_sec": number, "best_camera": one of [{camera_keys}], "visible_evidence": "what you see in the images that shows this reason (one sentence)", "fix": "what the robot should do differently next time (one sentence)", "confidence": number between 0 and 1}}

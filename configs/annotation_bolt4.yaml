@@ -1,0 +1,101 @@
+# 第 24 包標註設定：bolt 4 的 30 段失敗段標「失敗原因」（標註頁、比較、參考標籤都讀這份）。
+# 類別沿用 BNC 的 bnc-v2（configs/annotation.yaml），改成螺帽、螺柱的說法；使用者 2026-12-04 同意這 7 類。
+# 標法（使用者 2026-12-04 決定）：Claude 先標（ai__claude.jsonl），和資料集參考不同的段由使用者在裁決頁核對。
+# 修訂類別時請改 reason_set 與 label_version，並在 history 記一筆。
+
+version: 1
+label_version: b4v1
+reason_set: bolt4-v1
+
+history:
+  - {reason_set: bolt4-v1, label_version: b4v1, date: "2026-12-04",
+     note: "第 24 包初版：沿用 bnc-v2 的 7 類，定義改成螺帽與螺柱；以「對準／旋轉時黑色螺柱是否露在螺帽旁邊」區分對不準與沒鎖上；只比結果與失敗原因"}
+
+task:
+  name: bolt4_fail30
+  n_fail: 30
+  n_ok: 0
+  seed: 0
+
+results:
+  success:   {zh: 成功,     definition: "螺帽鎖進螺柱、轉緊，夾爪放開後螺帽留在螺柱上"}
+  failure:   {zh: 失敗,     definition: "這一段結束時，螺帽沒有鎖在螺柱上"}
+  uncertain: {zh: 無法判斷, definition: "畫面看不出成敗（遮擋、模糊或畫面不足）"}
+
+failure_reasons:           # 順序＝標註頁顯示順序
+  misalignment:
+    zh: 對不準
+    definition: "螺帽沒有對在螺柱正上方：對準或旋轉時，黑色螺柱露在螺帽旁邊（不同軸），或螺帽停在螺柱旁邊、板面上，所以套不進螺柱"
+    fix: "抬高一點，把螺帽移回螺柱正上方（腕部相機裡螺柱被螺帽擋住、看不到），再慢慢往下壓到接觸，之後才開始旋轉"
+    lowlevel_hint: Align
+  incomplete_insert:
+    zh: 沒鎖上
+    definition: "螺帽和螺柱同軸（螺柱被螺帽擋住、看不到），但旋轉後沒有鎖下去：轉完螺帽還夾在夾爪上被帶走，或放開後螺帽鬆鬆地留在螺柱頂端、歪斜"
+    fix: "螺帽已經在螺柱上：保持往下的輕壓力，繼續順時針多轉幾圈，轉不動（鎖緊）才放開；轉不進去時先逆時針轉半圈找到螺紋起點再鎖"
+    lowlevel_hint: Twist
+  slip_or_drop:
+    zh: 滑脫或掉落
+    definition: "螺帽在夾爪中滑動、轉動或掉落；放開後夾爪是空的，螺帽不在螺柱上（掉在板上或別處）"
+    fix: "重新夾取螺帽（夾在螺帽相對的兩個平面、夾緊一點），回到螺柱上方重新對準"
+  board_lifted:
+    zh: 帶起板子
+    definition: "旋轉或抬起時把板子／治具帶起來、推動或移位（外部相機看得到，腕部相機常看不出來）"
+    fix: "停止旋轉、放開，確認板子回到原位；旋轉時不要同時往上拉"
+  wrong_contact:
+    zh: 接觸錯誤
+    definition: "接近時碰到或停在錯誤位置（板面、其他零件、錯的螺柱）或發生碰撞，沒有到達正確的螺柱"
+    fix: "退回安全高度，重新找螺柱位置、避開旁邊的零件，再接近"
+    lowlevel_hint: Approach
+  other:
+    zh: 其他
+    definition: "以上都不是；請在備註寫出原因（之後用來修訂類別）"
+    fix: "依備註描述的情況處理（人工判斷）"
+    requires_notes: true
+  unknown:
+    zh: 看不出原因
+    definition: "看得出失敗，但畫面不足以判斷原因"
+    fix: "從接近開始重做一次，放慢對準與旋轉，並從腕部相機確認每一步"
+
+visibility:                # 各視角「螺帽與螺柱的接觸區」可見度
+  clear:    {zh: 清楚}
+  partial:  {zh: 部分}
+  occluded: {zh: 看不到}
+
+visual_difficulty:         # 原因在畫面上有多容易看出來
+  required: true
+  default_for_approved: clear
+  levels:
+    clear:       {zh: 清楚,     definition: "看完整段就能確定原因，例如螺柱明顯露在螺帽旁邊、螺帽掉落、撞到別的零件"}
+    subtle:      {zh: 細微,     definition: "要仔細看才看得出，例如偏位很小、只有一個視角看得到"}
+    not_visible: {zh: 看不出來, definition: "畫面上分不出原因，要靠資料集的步驟標記才知道"}
+
+review_status: [draft, submitted, approved, disputed, adjudicated, rejected]
+annotator_types: [human, ai, reference]
+
+evidence:
+  required_for: [success, failure]
+  tolerance_sec: 0.05
+  min_length_sec: 0.2
+  hint: "失敗：導致失敗的那段動作，從它開始到失敗看得出來為止（例如對準時螺柱露在旁邊、旋轉後螺帽還在夾爪上、螺帽掉落）"
+
+dense_frames:
+  fps: 5
+  max_width: 640
+  jpeg_quality: 82
+
+review_sheets:             # Claude 標註用的檢視圖（overview 8 欄＋腕部相機 12 格）
+  overview_n: 8
+  detail_camera: hand
+  detail_n: 12
+
+compare:
+  blocking_fields: [result, failure_reason]   # 只比結果與失敗原因（資料集參考沒有最佳視角）
+  iou_threshold: 0.5
+  endpoint_tolerance_sec: 1.0
+  bootstrap: 1000
+  seed: 0
+
+reference:                 # 由資料集低階技能推得的參考標籤（啟發式；第 24 包的「R0」）
+  annotator: dataset_lowlevel
+  skill_to_reason: {Align: misalignment, Twist: incomplete_insert, Approach: wrong_contact, Grasp: slip_or_drop, Lift: slip_or_drop}
+  no_failed_skill: unknown

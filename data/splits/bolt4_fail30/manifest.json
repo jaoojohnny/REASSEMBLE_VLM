@@ -1,0 +1,29 @@
+{
+ "name": "bolt4_fail30",
+ "created_at": "2026-12-05T00:13:48+08:00",
+ "tool": "assembly_monitor.reason24",
+ "spec": {
+  "name": "bolt4_fail30",
+  "action": "insert",
+  "part": "bolt 4",
+  "note": "第 24 包：bolt 4 全部失敗段（只問為什麼失敗）"
+ },
+ "counts": {
+  "dev": {
+   "n_segments": 30,
+   "n_failure": 30,
+   "n_success": 0
+  }
+ },
+ "lock": {
+  "segments_sha256": "1327b066f4a83dd5be56c9cd4b369893c4065fbc0a6772d5f09dd04cb7ff022a",
+  "per_split": {
+   "dev": {
+    "n_segments": 30,
+    "sha256": "3cb09c61b8b7275112bc62aef6450e3cfb7b143a49ca0e86fe2ec1d0fd91198a"
+   }
+  }
+ },
+ "split_csv_sha256": "e70a77d0b48d576879fd5b2a20750857bea56ef4b2926c404de2bc737610f390",
+ "locked": true
+}

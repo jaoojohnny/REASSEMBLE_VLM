@@ -1,0 +1,126 @@
+{
+ "task": "bolt4_fail30",
+ "generated_at": "2026-12-04T15:12:14+08:00",
+ "sources": {
+  "A": {
+   "annotator": "claude",
+   "annotator_type": "ai",
+   "n": 30
+  },
+  "B": {
+   "annotator": "dataset_lowlevel",
+   "annotator_type": "reference",
+   "n": 30
+  }
+ },
+ "pairs": {
+  "A|B": {
+   "names": [
+    "A",
+    "B"
+   ],
+   "n_a": 30,
+   "n_b": 30,
+   "n_common": 30,
+   "only_a": [],
+   "only_b": [],
+   "result": {
+    "n": 30,
+    "agree": 30,
+    "rate": 1.0,
+    "kappa": 1.0,
+    "kappa_ci95": [
+     1.0,
+     1.0
+    ],
+    "rate_ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "failure_reason": {
+    "n": 30,
+    "agree": 24,
+    "rate": 0.8,
+    "kappa": 0.6727,
+    "kappa_ci95": [
+     0.4737,
+     0.8814
+    ],
+    "rate_ci95": [
+     0.6333,
+     0.9333
+    ],
+    "confusion": {
+     "incomplete_insert": {
+      "incomplete_insert": 15
+     },
+     "misalignment": {
+      "misalignment": 8,
+      "wrong_contact": 5
+     },
+     "slip_or_drop": {
+      "incomplete_insert": 1
+     },
+     "wrong_contact": {
+      "wrong_contact": 1
+     }
+    }
+   },
+   "best_camera": {
+    "n": 0,
+    "agree": 0,
+    "rate": null,
+    "kappa": null,
+    "kappa_ci95": null,
+    "rate_ci95": null
+   },
+   "evidence": {
+    "n": 30,
+    "mean_iou": 0.8842,
+    "median_iou": 0.9901,
+    "mean_iou_ci95": [
+     0.8288,
+     0.937
+    ],
+    "hit": 30,
+    "hit_rate": 1.0,
+    "start_mae_s": 1.138,
+    "end_mae_s": 0.311,
+    "iou_threshold": 0.5,
+    "endpoint_tolerance_sec": 1.0
+   },
+   "visibility": {
+    "hama1": {
+     "n": 0,
+     "agree": 0,
+     "rate": null
+    },
+    "hama2": {
+     "n": 0,
+     "agree": 0,
+     "rate": null
+    },
+    "hand": {
+     "n": 0,
+     "agree": 0,
+     "rate": null
+    }
+   },
+   "n_disputes": 6,
+   "dispute_fields": {
+    "failure_reason": 6
+   },
+   "blocking_fields": [
+    "result",
+    "failure_reason"
+   ],
+   "n_with_differences": 6,
+   "difference_fields": {
+    "failure_reason": 6
+   }
+  }
+ },
+ "primary": "A",
+ "second": "B"
+}

@@ -1,0 +1,61 @@
+{
+ "n_claude": 30,
+ "n_reference": 30,
+ "n_common": 30,
+ "n_agree_reference": 24,
+ "disputes": [
+  "2025-01-10-18-12-06__seg36",
+  "2025-01-10-18-31-44__seg25",
+  "2025-01-10-18-31-44__seg26",
+  "2025-01-11-11-12-32__seg8",
+  "2025-01-13-14-57-37__seg23",
+  "2025-01-13-18-16-38__seg32"
+ ],
+ "n_disputes": 6,
+ "n_gold_final": 30,
+ "n_unresolved": 0,
+ "n_changed_by_user": 0,
+ "changed_by_user": [],
+ "gold_reasons": {
+  "incomplete_insert": 15,
+  "misalignment": 13,
+  "slip_or_drop": 1,
+  "wrong_contact": 1
+ },
+ "claude_reasons": {
+  "incomplete_insert": 15,
+  "misalignment": 13,
+  "slip_or_drop": 1,
+  "wrong_contact": 1
+ },
+ "reference_reasons": {
+  "incomplete_insert": 16,
+  "misalignment": 8,
+  "wrong_contact": 6
+ },
+ "n_adjudication_records": 6,
+ "merge": {
+  "approved": 24,
+  "adjudicated": 6,
+  "disputed_unresolved": [],
+  "n": 30,
+  "label_version": "b4v1",
+  "reason_set": "bolt4-v1",
+  "difficulty_defaulted": [],
+  "results": {
+   "failure": 30
+  },
+  "failure_reasons": {
+   "misalignment": 13,
+   "incomplete_insert": 15,
+   "slip_or_drop": 1,
+   "wrong_contact": 1
+  },
+  "visual_difficulty": {
+   "subtle": 16,
+   "clear": 13,
+   "not_visible": 1
+  }
+ },
+ "generated": "2026-12-04T15:12:14+08:00"
+}

@@ -336,8 +336,9 @@ def render_agreement_md(task: str, sources: dict[str, dict], pairs: dict[str, di
 
 
 def compare_sources(sources: dict[str, list[dict[str, Any]]], cfg: AnnotationConfig, out_dir: str | Path, task: str,
-                    include_drafts: bool = False) -> dict[str, Any]:
-    """sources＝{代號: 紀錄}，代號依序如 A（主標註者）、B（第二位）、C（參考）。輸出 agreement.json/.md、disputes.csv、compare_data.js。"""
+                    include_drafts: bool = False, second: str | None = None) -> dict[str, Any]:
+    """sources＝{代號: 紀錄}，代號依序如 A（主標註者）、B（第二位）、C（參考）。輸出 agreement.json/.md、disputes.csv、compare_data.js。
+    second：指定和主標註者比、決定爭議的來源（預設＝第一個不是資料集參考的來源；第 24 包用 Claude 對資料集參考）。"""
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     statuses = None if include_drafts else FINAL_STATUSES
@@ -352,7 +353,10 @@ def compare_sources(sources: dict[str, list[dict[str, Any]]], cfg: AnnotationCon
         for j in range(i + 1, len(keys)):
             pairs[f"{keys[i]}|{keys[j]}"] = compare_pair(segd[keys[i]], segd[keys[j]], cfg, (keys[i], keys[j]))
     primary = keys[0]
-    second = next((k for k in keys[1:] if info[k]["annotator_type"] != "reference"), None)
+    if second is None:
+        second = next((k for k in keys[1:] if info[k]["annotator_type"] != "reference"), None)
+    elif second not in keys[1:]:
+        raise ValueError(f"second={second!r} 不在來源 {keys[1:]}")
     reason_zh = {k: f"{k}（{v.get('zh', '')}）" for k, v in cfg.reasons.items()}
     md = render_agreement_md(task, info, pairs, primary, second, reason_zh)
     (out / "agreement.md").write_text(md, encoding="utf-8")

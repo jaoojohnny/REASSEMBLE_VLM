@@ -810,6 +810,7 @@ def annotate_main(argv: list[str] | None = None) -> int:
     common.add_argument("--index-dir", default=None)
     common.add_argument("--pages-dir", default="data/derived/annotation", help="標註頁與影格的根資料夾")
     common.add_argument("--ann-dir", default="data/annotations", help="標註檔的根資料夾")
+    common.add_argument("--part", default=None, help="零件（預設 field_mapping.yaml 的 target_part；第 24 包 bolt 4 用）")
     common.add_argument("--log", default=None)
     common.add_argument("-v", "--verbose", action="store_true")
     ap = argparse.ArgumentParser(prog="annotate", description="第 4 包標註工具：產生標註頁、收檔、驗證、參考標籤、比較、合併 gold。")
@@ -857,7 +858,7 @@ def annotate_main(argv: list[str] | None = None) -> int:
         mapping = load_mapping(args.mapping)
         acfg = load_annotation_config(args.annotation_config, mapping)
         action = mapping.target_action or "insert"
-        part = mapping.target_part
+        part = args.part or mapping.target_part
         index_dir = args.index_dir or cfg_ds["paths"]["index_dir"]
         task = args.task or acfg.task.get("name", "pilot30")
         task_dir = Path(args.pages_dir) / task

@@ -1,0 +1,7 @@
+﻿segment_id,dataset_result,disputes,differences,result_a,result_b,reason_a,reason_b,camera_a,camera_b,evidence_a,evidence_b,iou,reference_reason,reference_evidence
+2025-01-10-18-12-06__seg36,failure,failure_reason,failure_reason,failure,failure,misalignment,wrong_contact,,,"[6.0, 17.2]","[0.0, 17.175]",0.6497,wrong_contact,"[0.0, 17.175]"
+2025-01-10-18-31-44__seg25,failure,failure_reason,failure_reason,failure,failure,misalignment,wrong_contact,,,"[5.7, 20.3]","[0.0, 20.317]",0.7186,wrong_contact,"[0.0, 20.317]"
+2025-01-10-18-31-44__seg26,failure,failure_reason,failure_reason,failure,failure,misalignment,wrong_contact,,,"[4.1, 15.0]","[0.0, 14.518]",0.6945,wrong_contact,"[0.0, 14.518]"
+2025-01-11-11-12-32__seg8,failure,failure_reason,failure_reason,failure,failure,misalignment,wrong_contact,,,"[9.2, 18.9]","[0.0, 18.917]",0.5128,wrong_contact,"[0.0, 18.917]"
+2025-01-13-14-57-37__seg23,failure,failure_reason,failure_reason,failure,failure,slip_or_drop,incomplete_insert,,,"[12.5, 17.1]","[12.451, 16.867]",0.9393,incomplete_insert,"[12.451, 16.867]"
+2025-01-13-18-16-38__seg32,failure,failure_reason,failure_reason,failure,failure,misalignment,wrong_contact,,,"[4.2, 12.4]","[0.0, 12.385]",0.6601,wrong_contact,"[0.0, 12.385]"

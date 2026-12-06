@@ -57,15 +57,17 @@ def check(paths: list[str], root: str | Path = ".") -> list[str]:
     return problems
 
 
-COMMIT_MSG = """REASSEMBLE × VLM：補上第 14～20 包（每零件分類器、M12 外部資料、步驟分類器）
+COMMIT_MSG = """REASSEMBLE × VLM：補上第 21～24 包（學習曲線、bolt 4 對準三個實驗、失敗原因與修正）
 
-- 第 14 包 每種零件各自一個小分類器（perpart、perpart_final）
-- 第 15 包 每零件分類器＋本機 Qwen 機率門檻（combo）
-- 第 16、17 包 bolt 4 模型套到 REBOOT M12、先用 OpenCV 調光線（reboot_m12、m12_light）
-- 第 18 包 bolt 4 失敗在哪一步（failstep）
-- 第 19 包 每個步驟自己的小分類器（stepcls）；第 20 包 補強步驟分類器（stepcls2，結論保留原做法）
-- 各包凍結設定 configs/*_selected.yaml、步驟索引 data/index_steps/、對應的 tests、scripts、*.bat、docs/package14～20
-- 不含：原始資料、衍生影格、模型權重、實驗結果、.env（API key）、簡報與 PDF、docs 裡的示範影片與影格圖
+- 第 21 包 學習曲線：失敗例子變少，步驟分類器差多少（learncurve）
+- 第 22 包 bolt 4 對準：多時間點＋影像小變化增加訓練例子（augstep，結論保留原做法）
+- 第 23 包 bolt 4 對準：改看步驟裡面的 5 個時間點＋只看步驟長度的對照（timestep，結論保留原做法）
+- 第 24 包 bolt 4 為什麼失敗、怎麼修正：7 類失敗原因與修正建議（configs/annotation_bolt4.yaml）、
+  30 段失敗段的標準答案（Claude 標註、使用者核對；data/annotations/bolt4_fail30/）、
+  步驟分類器換原因／Qwen／GPT 的比較（reason24、configs/experiment_bolt4_reason24.yaml、提示詞 reason24_bolt4.txt）
+- 標註工具可以指定零件（cli.py --part）、比較可以指定和誰比（agreement.compare_sources(second=…)）
+- 對應的 tests、scripts、*.bat、docs/package21～24；data/splits/bolt4_fail30
+- 不含：原始資料、衍生影格、模型權重、實驗結果、.env（API key）、簡報與 PDF（含 Claude outputs/）
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01AuFDuvjbM9hiRzvf2m9kVH

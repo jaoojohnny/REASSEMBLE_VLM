@@ -36,3 +36,6 @@ docs/*.pdf
 # 2026-11-21：docs 裡的示範影片與影格圖（有資料集影格），留在本機
 docs/*.mp4
 docs/*.png
+
+# 2026-12-05：從 Claude 下載的簡報與 PDF 副本（有資料集影格），留在本機
+Claude outputs/
